@@ -1,0 +1,27 @@
+﻿@model IEnumerable<ProductCategory>
+
+<h2>Product Categories</h2>
+
+<a href="/ProductCategory/Create" class="btn btn-primary">Create New</a>
+
+<table class="table table-bordered mt-3">
+    <thead>
+        <tr>
+            <th>Category Name</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.ProductCategoryName</td>
+                <td>
+                    <a href="/ProductCategory/Edit/@item.Id" class="btn btn-sm btn-warning">Edit</a>
+                    <a href="/ProductCategory/Details/@item.Id" class="btn btn-sm btn-info">Details</a>
+                    <a href="/ProductCategory/Delete/@item.Id" class="btn btn-sm btn-danger">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

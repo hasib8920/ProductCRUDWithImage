@@ -1,0 +1,11 @@
+﻿@model ProductCategory
+
+<h2>Delete Confirmation</h2>
+
+<p>Are you sure you want to delete <strong>@Model.ProductCategoryName</strong>?</p>
+
+<form asp-action="DeleteConfirmed" method="post">
+    <input type="hidden" asp-for="Id" />
+    <input type="submit" value="Delete" class="btn btn-danger" />
+    <a href="/ProductCategory" class="btn btn-secondary">Cancel</a>
+</form>

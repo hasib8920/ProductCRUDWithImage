@@ -1,0 +1,35 @@
+﻿@model IEnumerable<Product>
+
+<h2>Product List</h2>
+
+<a href="/Product/Create" class="btn btn-primary">Add Product</a>
+
+<table class="table table-bordered mt-3">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Category</th>
+            <th>Image</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.ProductName</td>
+                <td>@item.ProductCategory?.ProductCategoryName</td>
+                <td>
+                    @if (!string.IsNullOrEmpty(item.Image))
+                    {
+                        <img src="~/images/@item.Image" width="80" />
+                    }
+                </td>
+                <td>
+                    <a href="/Product/Edit/@item.Id" class="btn btn-sm btn-warning">Edit</a>
+                    <a href="/Product/Delete/@item.Id" class="btn btn-sm btn-danger">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

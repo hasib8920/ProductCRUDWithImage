@@ -1,0 +1,14 @@
+﻿@model ProductCategory
+
+<h2>Edit Category</h2>
+
+<form asp-action="Edit" method="post">
+    <input type="hidden" asp-for="Id" />
+    <div class="form-group">
+        <label>Category Name</label>
+        <input asp-for="ProductCategoryName" class="form-control" />
+    </div>
+    <br />
+    <input type="submit" value="Update" class="btn btn-primary" />
+    <a href="/ProductCategory" class="btn btn-secondary">Back</a>
+</form>

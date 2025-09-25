@@ -1,0 +1,13 @@
+﻿@model ProductCategory
+
+<h2>Create Category</h2>
+
+<form asp-action="Create" method="post">
+    <div class="form-group">
+        <label>Category Name</label>
+        <input asp-for="ProductCategoryName" class="form-control" />
+    </div>
+    <br />
+    <input type="submit" value="Save" class="btn btn-success" />
+    <a href="/ProductCategory" class="btn btn-secondary">Back</a>
+</form>
